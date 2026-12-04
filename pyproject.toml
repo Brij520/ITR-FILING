@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "taxsetu-ai"
+version = "0.1.0a1"
+description = "Experimental local Indian ordinary-income tax estimator"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+[project.optional-dependencies]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+mcp = ["mcp>=1.30,<2"]
+test = ["pytest>=8,<10"]
+[project.scripts]
+taxsetu = "packages.cli.__main__:main"
+[tool.setuptools.packages.find]
+include = ["packages*", "rules*"]
+[tool.setuptools.package-data]
+rules = ["*.json"]

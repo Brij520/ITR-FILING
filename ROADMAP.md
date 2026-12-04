@@ -1,0 +1,2 @@
+# Roadmap
+Professional rule review; evidence-backed fixtures and 100+ reviewed goldens; 100,000 generated tests; encrypted isolated workspaces; official form parsers and reconciliation; tested MCP clients; dashboard; official schema validation; filing worksheets; release supply-chain and security reviews. Complex tax, foreign assets, notice review and authorized ERI interfaces are future work, not implemented.
