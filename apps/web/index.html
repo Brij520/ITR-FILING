@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TaxSetu AI | Tax workspace</title>
+  <link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">✳</span><span>taxsetu <small>AI</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <div class="workspace-card"><span class="avatar">S</span><span><strong>Personal workspace</strong><small>Local session</small></span><span class="workspace-chevron">⌄</span></div>
+    <p class="nav-label">YOUR WORKSPACE</p>
+    <nav aria-label="Workspace navigation">
+      <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+      <a class="nav-link" href="#income"><span>▤</span> Income details</a>
+      <a class="nav-link" href="#evidence"><span>▧</span> Evidence review</a>
+      <a class="nav-link" href="#comparison"><span>◷</span> Regime comparison</a>
+      <a class="nav-link" href="#readiness"><span>✓</span> Filing readiness</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="privacy-icon">⌁</div><strong>Private by default</strong><p>Calculations stay in this local session. No account required.</p><a href="#privacy">About your privacy ↗</a></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-actions"><span class="local-dot"></span><span>Local session</span><button id="theme" class="icon-button" type="button" aria-label="Toggle light or dark mode">◐</button></div></header>
+    <div class="content" id="overview">
+      <div class="announcement"><span class="sparkle">✳</span><span>EXPERIMENTAL WORKSPACE</span><span class="announcement-line"></span><span>Designed for clarity, built for you</span></div>
+      <div class="heading-row"><div><p class="eyebrow">YOUR TAX WORKSPACE</p><h1>Make sense of your taxes<span>.</span></h1><p class="subtitle">A clearer view of your income, evidence and estimated tax. Start with synthetic demo data.</p></div><button class="secondary" id="load-demo" type="button">↻ &nbsp; Reset demo</button></div>
+      <div class="notice" role="note"><span class="notice-icon">i</span><p><strong>A thoughtful place to start, not a filing-ready return.</strong> This alpha supports a limited salaried scenario. Verify everything with a qualified professional before filing.</p></div>
+      <section class="metrics" aria-label="Calculation summary">
+        <article class="metric"><div class="metric-top"><span>ESTIMATED NEW REGIME TAX</span><span class="metric-icon">↗</span></div><div class="metric-value" id="new-tax">—</div><p>Including health &amp; education cess</p></article>
+        <article class="metric"><div class="metric-top"><span>ESTIMATED OLD REGIME TAX</span><span class="metric-icon">◷</span></div><div class="metric-value" id="old-tax">—</div><p>When legally available to you</p></article>
+        <article class="metric accent"><div class="metric-top"><span>LOWER ESTIMATED TAX</span><span class="metric-icon">✳</span></div><div class="metric-value" id="preferred">—</div><p id="savings">Calculate to compare regimes</p></article>
+      </section>
+      <div class="layout">
+        <div class="left-column">
+          <section class="panel" id="income"><div class="panel-head"><div><div class="section-kicker">01 / YOUR DETAILS</div><h2>Income overview</h2><p>Start with the basics. All amounts are in Indian rupees.</p></div><span class="badge">LOCAL SESSION</span></div>
+            <form id="tax-form" novalidate>
+              <div class="fields"><label>Assessment year<select name="assessment_year"><option value="2026-27">AY 2026–27 <span>·</span> FY 2025–26</option><option value="2025-26">AY 2025–26 · FY 2024–25</option></select></label><label>Total salary <span>ⓘ</span><div class="input-wrap"><span>₹</span><input name="salary" inputmode="decimal" autocomplete="off" required></div><small>Gross salary across all employers</small></label><label>Interest income <span>ⓘ</span><div class="input-wrap"><span>₹</span><input name="interest" inputmode="decimal" autocomplete="off" required></div><small>Ordinary interest only</small></label><label>Eligible 80C deduction <span>ⓘ</span><div class="input-wrap"><span>₹</span><input name="deduction_80c" inputmode="decimal" autocomplete="off" required></div><small>Old regime only · maximum ₹1,50,000</small></label></div>
+              <div class="attestations"><label><input type="checkbox" name="resident_under_60"> <span>I am a resident individual under 60.</span></label><label><input type="checkbox" name="ordinary_income_only"> <span>I have only salary and ordinary interest income.</span></label><label><input type="checkbox" name="old_regime_legally_available"> <span>I have verified that the old regime is legally available to me.</span></label></div>
+              <div class="form-actions"><p>Your entries are not saved between sessions.</p><button class="primary" type="submit">Calculate estimate <span>→</span></button></div>
+            </form>
+            <p id="error" class="error" role="alert" hidden></p>
+          </section>
+          <section class="panel" id="comparison"><div class="panel-head"><div><div class="section-kicker">02 / YOUR ESTIMATE</div><h2>Regime comparison</h2><p>See how your estimate comes together.</p></div><span class="outline-badge">ESTIMATE ONLY</span></div><div id="comparison-content" class="comparison-empty">Enter your details and calculate to see a breakdown.</div><p class="footnote">Based only on the information you enter. Eligibility, deductions and any additional income require independent review.</p></section>
+          <section class="panel" id="evidence"><div class="panel-head"><div><div class="section-kicker">03 / DOCUMENT REVIEW</div><h2>Review your evidence</h2><p>Compare a simple CSV against the amounts you entered.</p></div><span class="outline-badge">CSV ONLY</span></div>
+            <div class="upload-row"><div class="upload-symbol">↑</div><div><strong>Import a mapped CSV</strong><p>Columns: category,amount · up to 1 MB. Official tax forms are not supported.</p></div><label class="upload-button">Choose file<input id="csv-file" type="file" accept=".csv,text/csv" hidden></label></div>
+            <div class="demo-note"><span>✳</span><p>Try it first: the synthetic demo includes two salary rows and one interest row.</p><button id="demo-csv" type="button">Load demo CSV</button></div>
+            <div id="evidence-status" class="empty-message">No evidence loaded yet. Your file is only held in memory.</div><div id="evidence-list"></div><div id="reconciliation-list"></div>
+          </section>
+        </div>
+        <div class="right-column">
+          <section class="panel journey"><div class="section-kicker">YOUR PROGRESS</div><h2>One step at a time.</h2><p>Work through your estimate with confidence and care.</p><div class="steps"><a href="#income"><span class="step-number">01</span><span><strong>Enter your income</strong><small>Add salary, interest and deductions</small></span><b>↗</b></a><a href="#comparison"><span class="step-number">02</span><span><strong>Compare regimes</strong><small>Understand your estimated tax</small></span><b>↗</b></a><a href="#evidence"><span class="step-number">03</span><span><strong>Review evidence</strong><small>Match and verify your figures</small></span><b>↗</b></a></div></section>
+          <section class="panel readiness" id="readiness"><div class="section-kicker">FILING READINESS</div><div class="readiness-icon">◇</div><h2 id="readiness-title">Review needed</h2><p id="readiness-copy">Evidence has not been reviewed yet. This is not an official filing check.</p><div class="readiness-line"></div><p class="readiness-caption">NEXT STEP</p><p>Review all evidence and consult a tax professional before using the official portal.</p><button class="report-button" id="download" type="button" disabled>↓ &nbsp; Download review JSON</button></section>
+          <section class="privacy-card" id="privacy"><span>✳</span><h3>Your information, your control.</h3><p>No telemetry or automatic uploads. This experimental app has no encryption or user authentication. Avoid real taxpayer data.</p><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer">Visit official tax portal ↗</a></section>
+        </div>
+      </div>
+      <footer><span>✳ &nbsp; taxsetu AI <span class="footer-sep">/</span> Made for a clearer tax journey.</span><span>Experimental · Not tax advice</span></footer>
+    </div>
+  </main>
+</div>
+</body></html>
