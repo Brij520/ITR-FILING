@@ -15,6 +15,7 @@ test = ["pytest>=8,<10"]
 [project.scripts]
 taxsetu = "packages.cli.__main__:main"
 [tool.setuptools.packages.find]
-include = ["packages*", "rules*"]
+include = ["packages*", "rules*", "apps*"]
 [tool.setuptools.package-data]
 rules = ["*.json"]
+"apps.web" = ["*.html", "*.css", "*.js"]

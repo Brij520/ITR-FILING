@@ -20,3 +20,11 @@ Complete professional statutory review and independently sourced reference cases
 
 ## Running
 From the repository: `python3 -m packages.cli examples/salaried.json`, `python3 -m unittest discover -s tests -v`, and `python3 -m scripts.generated_check`. Optional setup and important privacy warnings are in README. Final filing and verification remain on the official government portal under taxpayer control.
+
+## Follow-up implementation (2026-12-04)
+
+Added a responsive local dashboard (plain HTML/CSS/JavaScript rather than React during this alpha), light/dark toggle, synthetic demo, calculation breakdown, mapped CSV upload, per-row verification, category-total reconciliation, readiness warning and explicit internal JSON export. CSV is never interpreted as instructions. The app is in-memory only; no user accounts, encryption, persistence or official filing validation. A matched CSV does not prove completeness or eligibility. FastAPI and dashboard assets are included in the Python distribution. Added bounded API request bodies and CSV error handling. The API remains unauthenticated; use only synthetic data.
+
+Actual local verification: 20 unit/API tests passed with Python 3.11 and optional FastAPI/httpx installed; `node --check apps/web/app.js` passed; packaged dashboard served successfully outside the checkout. No automated real-browser or cross-platform tests were run. The existing FastAPI TestClient emitted a deprecation warning. The earlier list of unimplemented dashboard and disconnected reconciliation components above describes the prior snapshot; this section supersedes it. All other scope and professional-review limitations remain.
+
+Run: `python -m pip install '.[api]'` and `uvicorn apps.api.main:app --host 127.0.0.1 --port 8000`; open `http://127.0.0.1:8000`. See README for CSV format and security warnings.
